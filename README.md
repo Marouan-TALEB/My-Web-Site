@@ -1,5 +1,4 @@
-# Marouan's AI Hub
-
+# Marouan
 A personal portfolio and AI project showcase built with React, TypeScript, and Vite.
 
 ## Project Info
