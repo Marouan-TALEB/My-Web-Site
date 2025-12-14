@@ -54,7 +54,7 @@ const Navbar = () => {
     >
       <nav className="container mx-auto flex items-center justify-between px-6">
         <button onClick={() => handleNavClick("#home")} className="font-heading text-2xl font-bold text-foreground">
-          MT<span className="text-gradient">.</span>
+          MT
         </button>
 
         <div className="hidden md:flex items-center gap-8">

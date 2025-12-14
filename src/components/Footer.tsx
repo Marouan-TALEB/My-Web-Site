@@ -22,7 +22,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <a href="#home" className="font-heading text-2xl font-bold text-foreground">
-              MT<span className="text-gradient">.</span>
+              MT
             </a>
             <p className="text-muted-foreground mt-3 text-sm max-w-xs">
               AI Engineer & Digital Infrastructure Specialist. CCNA Certified.
