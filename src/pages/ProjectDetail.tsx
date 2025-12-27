@@ -1,29 +1,54 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
-import { ArrowLeft, ExternalLink, Github, CheckCircle, Lightbulb, Wrench } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, ExternalLink, Github, CheckCircle, Lightbulb, Wrench, Maximize2 } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { getProjectById } from "@/data/projects";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { cn } from "@/lib/utils";
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const project = getProjectById(id || "", language);
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+
+  useEffect(() => {
+    if (!api) return;
+    setCurrent(api.selectedScrollSnap());
+    api.on("select", () => {
+      setCurrent(api.selectedScrollSnap());
+    });
+  }, [api]);
+
+  const scrollTo = (index: number) => {
+    api?.scrollTo(index);
+  };
 
   if (!project) {
     return (
@@ -93,33 +118,111 @@ const ProjectDetail = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-12"
             >
-              {project.images && project.images.length > 0 ? (
-                <Carousel className="w-full max-w-5xl mx-auto">
-                  <CarouselContent>
-                    {project.images.map((img, index) => (
-                      <CarouselItem key={index}>
-                        <div className="glass-card p-2 rounded-2xl overflow-hidden">
+              <div className="max-w-5xl mx-auto">
+                {project.images && project.images.length > 0 ? (
+                  <>
+                    <Carousel setApi={setApi} className="w-full mb-6">
+                      <CarouselContent>
+                        {project.images.map((img, index) => (
+                          <CarouselItem key={index}>
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <div
+                                  className="glass-card p-2 rounded-2xl overflow-hidden cursor-zoom-in group relative"
+                                  onClick={() => setSelectedImage(img)}
+                                >
+                                  <AspectRatio ratio={16 / 9}>
+                                    <img
+                                      src={img}
+                                      alt={`${project.title} - Image ${index + 1}`}
+                                      className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
+                                    />
+                                  </AspectRatio>
+                                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <div className="bg-background/80 p-3 rounded-full backdrop-blur-sm">
+                                      <Maximize2 className="w-6 h-6 text-primary" />
+                                    </div>
+                                  </div>
+                                </div>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 border-none bg-transparent shadow-none">
+                                <DialogTitle className="sr-only">Project Image View</DialogTitle>
+                                <DialogDescription className="sr-only">Full screen view of {project.title} image</DialogDescription>
+                                <div className="relative w-full h-full flex items-center justify-center">
+                                  <img
+                                    src={img}
+                                    alt={project.title}
+                                    className="max-w-full max-h-[90vh] object-contain rounded-lg"
+                                  />
+                                </div>
+                              </DialogContent>
+                            </Dialog>
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                      <div className="hidden md:block">
+                        <CarouselPrevious className="-left-12" />
+                        <CarouselNext className="-right-12" />
+                      </div>
+                    </Carousel>
+
+                    {/* Thumbnail Grid */}
+                    <div className="flex flex-wrap justify-center gap-3 mt-4">
+                      {project.images.map((img, index) => (
+                        <button
+                          key={index}
+                          onClick={() => scrollTo(index)}
+                          className={cn(
+                            "relative w-20 h-14 md:w-24 md:h-16 rounded-lg overflow-hidden border-2 transition-all duration-200",
+                            current === index
+                              ? "border-primary ring-2 ring-primary/20 scale-105"
+                              : "border-transparent opacity-60 hover:opacity-100"
+                          )}
+                        >
                           <img
                             src={img}
-                            alt={`${project.title} - Image ${index + 1}`}
-                            className="w-full h-64 md:h-96 lg:h-[500px] object-cover rounded-xl"
+                            alt={`Thumbnail ${index + 1}`}
+                            className="w-full h-full object-cover"
                           />
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <div
+                        className="glass-card p-2 rounded-2xl overflow-hidden cursor-zoom-in group relative"
+                        onClick={() => setSelectedImage(project.image)}
+                      >
+                        <AspectRatio ratio={16 / 9}>
+                          <img
+                            src={project.image}
+                            alt={project.title}
+                            className="w-full h-full object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
+                          />
+                        </AspectRatio>
+                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                          <div className="bg-background/80 p-3 rounded-full backdrop-blur-sm">
+                            <Maximize2 className="w-6 h-6 text-primary" />
+                          </div>
                         </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious />
-                  <CarouselNext />
-                </Carousel>
-              ) : (
-                <div className="glass-card p-2 rounded-2xl overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-64 md:h-96 lg:h-[500px] object-cover rounded-xl"
-                  />
-                </div>
-              )}
+                      </div>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 border-none bg-transparent shadow-none">
+                      <DialogTitle className="sr-only">Project Image View</DialogTitle>
+                      <DialogDescription className="sr-only">Full screen view of {project.title} image</DialogDescription>
+                      <div className="relative w-full h-full flex items-center justify-center">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="max-w-full max-h-[90vh] object-contain rounded-lg"
+                        />
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                )}
+              </div>
             </motion.div>
 
             {/* Action Buttons & Technologies */}

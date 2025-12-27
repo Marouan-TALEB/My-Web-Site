@@ -10,6 +10,12 @@ import parfum from "@/assets/3d-project/marouan-parfum2.jpg";
 import watch from "@/assets/3d-project/watch.jpg";
 import buildingRender from "@/assets/3d-project/building-render.jpg";
 
+import medimarDashboard from "@/assets/medimar/dashboard.png";
+import medimarSummary from "@/assets/medimar/dashboard-summary.png";
+import medimarAppointments from "@/assets/medimar/appointments.png";
+import medimarLabResults from "@/assets/medimar/lab-results.png";
+import medimarChat from "@/assets/medimar/chat.png";
+
 export interface Project {
   id: string;
   title: string;
@@ -30,6 +36,47 @@ export interface Project {
 import { Language } from "@/contexts/LanguageContext";
 
 export const projectsEn: Project[] = [
+  {
+    id: "medimar-health-platform",
+    title: "Medimar Health Platform",
+    description: "A modern, secure, and intelligent web application that bridges the gap between patients and healthcare providers.",
+    fullDescription: `Medimar Health Platform is a modern, secure, and intelligent web application that bridges the gap between patients and healthcare providers. Built as a full-stack solution, it centralizes medical record management, appointment scheduling, and real-time health tracking, while integrating AI-assisted diagnostics to support informed healthcare decisions.
+
+Key Features:
+- **User Authentication & Role-Based Dashboards**: Patients and doctors have secure, personalized dashboards with role-specific functionalities.
+- **AI Diagnosis Assistant**: An AI-powered assistant analyzes patient symptoms and medical history to provide preliminary insights, helping doctors make faster, informed decisions.
+- **Medical Document Management**: Upload, store, and access medical records securely, including lab results, MRI scans, and other vital documents.
+- **Real-Time Health Tracking**: Visualize health metrics like BMI, blood pressure, and other vital signs with interactive charts and graphs.
+- **Profile Management**: Detailed patient profiles and professional doctor profiles, ensuring accurate and personalized healthcare interactions.
+
+Why It’s Valuable:
+Medimar Health Platform demonstrates the intersection of full-stack development, AI integration, and healthcare technology. It highlights the ability to build secure, data-driven applications with practical real-world applications. This project is a standout example of modern web development with an emphasis on user experience, privacy, and innovation in digital healthcare.`,
+    image: medimarDashboard,
+    images: [medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
+    technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP 7.4+", "Oracle XE", "Docker", "OpenRouter AI"],
+    github: "https://github.com/Marouan-TALEB/Medimar_health_project",
+    featured: true,
+    category: "Full Stack & AI",
+    challenges: [
+      "Integrating AI for real-time diagnosis suggestions",
+      "Ensuring secure role-based access control",
+      "Managing complex database relationships for medical records",
+      "Visualizing health data effectively"
+    ],
+    solutions: [
+      "Used OpenRouter AI API for context-aware suggestions",
+      "Implemented robust session management and data validation",
+      "Designed a normalized database schema in Oracle XE",
+      "Utilized interactive charting libraries for health metrics"
+    ],
+    features: [
+      "AI Diagnosis Assistant",
+      "Role-Based Dashboards",
+      "Medical Document Management",
+      "Real-Time Health Tracking",
+      "Secure Authentication"
+    ]
+  },
 
   {
     id: "nlp-essentials",
@@ -191,6 +238,47 @@ All projects utilize a clean modeling workflow with rig-friendly topology, ensur
 ];
 
 export const projectsFr: Project[] = [
+  {
+    id: "medimar-health-platform",
+    title: "Plateforme de Santé Medimar",
+    description: "Une application web moderne, sécurisée et intelligente qui comble le fossé entre les patients et les prestataires de soins de santé.",
+    fullDescription: `La Plateforme de Santé Medimar est une application web moderne, sécurisée et intelligente qui comble le fossé entre les patients et les prestataires de soins de santé. Conçue comme une solution complète, elle centralise la gestion des dossiers médicaux, la prise de rendez-vous et le suivi de la santé en temps réel, tout en intégrant des diagnostics assistés par IA pour soutenir des décisions médicales éclairées.
+
+Fonctionnalités Clés :
+- **Authentification et Tableaux de Bord** : Les patients et les médecins disposent de tableaux de bord sécurisés et personnalisés.
+- **Assistant de Diagnostic IA** : Un assistant alimenté par l'IA analyse les symptômes pour fournir des informations préliminaires.
+- **Gestion des Documents Médicaux** : Téléchargement et stockage sécurisé des dossiers médicaux, y compris les résultats de laboratoire et les IRM.
+- **Suivi de Santé en Temps Réel** : Visualisation des métriques de santé comme l'IMC et la pression artérielle avec des graphiques interactifs.
+- **Gestion de Profil** : Profils détaillés pour les patients et les médecins.
+
+Pourquoi c'est précieux :
+Ce projet démontre l'intersection du développement full-stack, de l'intégration de l'IA et de la technologie de la santé. Il met en évidence la capacité à créer des applications sécurisées et axées sur les données.`,
+    image: medimarDashboard,
+    images: [medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
+    technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP 7.4+", "Oracle XE", "Docker", "OpenRouter AI"],
+    github: "https://github.com/Marouan-TALEB/Medimar_health_project",
+    featured: true,
+    category: "Full Stack & IA",
+    challenges: [
+      "Intégration de l'IA pour des suggestions de diagnostic en temps réel",
+      "Garantir un contrôle d'accès sécurisé basé sur les rôles",
+      "Gestion des relations de base de données complexes",
+      "Visualisation efficace des données de santé"
+    ],
+    solutions: [
+      "Utilisation de l'API OpenRouter AI pour des suggestions contextuelles",
+      "Mise en œuvre d'une gestion de session robuste",
+      "Conception d'un schéma de base de données normalisé dans Oracle XE",
+      "Utilisation de bibliothèques graphiques interactives"
+    ],
+    features: [
+      "Assistant de Diagnostic IA",
+      "Tableaux de Bord par Rôle",
+      "Gestion Documents Médicaux",
+      "Suivi Santé Temps Réel",
+      "Authentification Sécurisée"
+    ]
+  },
 
   {
     id: "nlp-essentials",
@@ -348,6 +436,47 @@ Côté design produit, le portfolio comprend un rendu éclairé en studio d'un f
 ];
 
 export const projectsAr: Project[] = [
+  {
+    id: "medimar-health-platform",
+    title: "منصة ماديمار الصحية",
+    description: "تطبيق ويب حديث وآمن وذك يجسد الفجوة بين المرضى ومقدمي الرعاية الصحية.",
+    fullDescription: `منصة ماديمار الصحية هي تطبيق ويب حديث وآمن وذك يجسد الفجوة بين المرضى ومقدمي الرعاية الصحية. تم تصميمه كحل متكامل، حيث يركز على إدارة السجلات الطبية، وجدولة المواعيد، وتتبع الصحة في الوقت الفعلي، مع دمج التشخيصات المدعومة بالذكاء الاصطناعي لدعم القرارات الطبية المستنيرة.
+
+الميزات الرئيسية:
+- **مصادقة المستخدم ولوحات المعلومات**: لوحات معلومات مخصصة وآمنة للمرضى والأطباء.
+- **مساعد التشخيص بالذكاء الاصطناعي**: مساعد مدعوم بالذكاء الاصطناعي يحلل الأعراض لتقديم رؤى أولية.
+- **إدارة المستندات الطبية**: تحميل وتخزين السجلات الطبية بشكل آمن.
+- **تتبع الصحة في الوقت الفعلي**: تصور المقاييس الصحية مثل مؤشر كتلة الجسم وضغط الدم.
+- **إدارة الملف الشخصي**: ملفات تعريف مفصلة للمرضى والأطباء.
+
+لماذا هو قيم:
+يوضح هذا المشروع تقاطع التطوير المتكامل، وتكامل الذكاء الاصطناعي، وتكنولوجيا الرعاية الصحية.`,
+    image: medimarDashboard,
+    images: [medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
+    technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP 7.4+", "Oracle XE", "Docker", "OpenRouter AI"],
+    github: "https://github.com/Marouan-TALEB/Medimar_health_project",
+    featured: true,
+    category: "Full Stack & AI",
+    challenges: [
+      "دمج الذكاء الاصطناعي لاقتراحات التشخيص في الوقت الفعلي",
+      "ضمان التحكم الآمن في الوصول القائم على الأدوار",
+      "إدارة علاقات قاعدة البيانات المعقدة",
+      "تصور البيانات الصحية بفعالية"
+    ],
+    solutions: [
+      "استخدام OpenRouter AI API للاقتراحات المدركة للسياق",
+      "تطبيق إدارة جلسة قوية والتحقق من صحة البيانات",
+      "تصميم مخطط قاعدة بيانات موحد في Oracle XE",
+      "استخدام مكتبات الرسوم البيانية التفاعلية"
+    ],
+    features: [
+      "مساعد التشخيص بالذكاء الاصطناعي",
+      "لوحات معلومات قائمة على الأدوار",
+      "إدارة المستندات الطبية",
+      "تتبع الصحة في الوقت الفعلي",
+      "مصادقة آمنة"
+    ]
+  },
 
   {
     id: "nlp-essentials",
