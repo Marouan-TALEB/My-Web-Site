@@ -8,13 +8,23 @@ import kozina7 from "@/assets/3d-project/KOZINA7.jpg";
 import kozina8 from "@/assets/3d-project/KOZINA8.jpg";
 import parfum from "@/assets/3d-project/marouan-parfum2.jpg";
 import watch from "@/assets/3d-project/watch.jpg";
-import buildingRender from "@/assets/3d-project/building-render.jpg";
+import blenderLogoNew from "@/assets/blender-logo-new.png";
 
 import medimarDashboard from "@/assets/medimar/dashboard.png";
 import medimarSummary from "@/assets/medimar/dashboard-summary.png";
 import medimarAppointments from "@/assets/medimar/appointments.png";
 import medimarLabResults from "@/assets/medimar/lab-results.png";
 import medimarChat from "@/assets/medimar/chat.png";
+import medimarMobile from "@/assets/medimar/mobile-mockup.png";
+import proxmox1 from "@/assets/proxmox/proxmox-1.png";
+import proxmox2 from "@/assets/proxmox/proxmox-2.png";
+import proxmoxLogo from "@/assets/proxmox/proxmox-logo.png";
+import opnsenseLogin from "@/assets/opnsense/opnsense-login.png";
+import opnsenseWizard from "@/assets/opnsense/opnsense-wizard.png";
+import opnsenseBoot from "@/assets/opnsense/opnsense-boot.png";
+import opnsenseConsole from "@/assets/opnsense/opnsense-console.png";
+import opnsenseDiagram from "@/assets/opnsense/opnsense-diagram.png";
+import opnsenseLogoSquare from "@/assets/opnsense/opnsense-logo-square.png";
 
 export interface Project {
   id: string;
@@ -51,8 +61,8 @@ Key Features:
 
 Why It’s Valuable:
 Medimar Health Platform demonstrates the intersection of full-stack development, AI integration, and healthcare technology. It highlights the ability to build secure, data-driven applications with practical real-world applications. This project is a standout example of modern web development with an emphasis on user experience, privacy, and innovation in digital healthcare.`,
-    image: medimarDashboard,
-    images: [medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
+    image: medimarMobile,
+    images: [medimarMobile, medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
     technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP 7.4+", "Oracle XE", "Docker", "OpenRouter AI"],
     github: "https://github.com/Marouan-TALEB/Medimar_health_project",
     featured: true,
@@ -163,37 +173,38 @@ Each day's project is a standalone application that solves a specific problem, c
     id: "proxmox-virtualization-lab",
     title: "Proxmox Virtualization Lab",
     description:
-      "Complete home lab infrastructure on Proxmox VE with multiple VMs and containers. Includes Active Directory, automated Linux backups, Docker environments, and network segmentation with VLANs.",
-    fullDescription: `This Proxmox Virtualization Lab represents a comprehensive home lab infrastructure that mirrors enterprise-level environments. Built on Proxmox VE, the lab hosts multiple virtual machines and LXC containers, providing a platform for learning, testing, and development.
+      "Enterprise-grade virtualization platform built with Proxmox VE, hosting multiple virtual machines with optimized resource management. Designed as a foundation for advanced networking, security, and AI workloads.",
+    fullDescription: `This project focuses on building and managing a robust virtualization environment using Proxmox VE. The goal was to create a stable and scalable platform capable of hosting multiple virtual machines while maintaining efficient resource allocation and system reliability.
 
-The infrastructure includes a fully functional Windows Server with Active Directory for identity management, multiple Linux servers running various services, and Docker environments for containerized applications. Network segmentation using VLANs ensures proper isolation between different service tiers.
+The platform serves as the backbone for future projects in networking, security, DevOps, and artificial intelligence. Emphasis was placed on understanding hypervisor-level operations, VM lifecycle management, and infrastructure.
 
-Automated backup solutions protect all critical data, with scheduled snapshots and off-site replication. The lab serves as a testing ground for networking concepts, security configurations, and system administration best practices.`,
-    image: projectChatbot,
-    technologies: ["Proxmox", "Linux", "Docker", "Active Directory", "Networking", "VLAN", "Bash"],
+This Proxmox virtualization platform acts as the core infrastructure layer for all subsequent networking, security, and AI-focused projects in my portfolio.`,
+    image: proxmoxLogo,
+    images: [proxmoxLogo, proxmox1, proxmox2],
+    technologies: ["Proxmox VE", "Virtualization (KVM)", "Linux", "Virtual Networking (Linux Bridge)", "Resource Management (CPU / RAM / Storage)", "SSH"],
     github: "https://github.com/Marouan-TALEB/Home-Lab-Proxmox.git",
     demo: "#",
     featured: true,
     category: "Infrastructure",
     challenges: [
-      "Limited hardware resources for multiple VMs",
-      "Complex network topology with VLANs",
-      "Ensuring high availability for critical services",
-      "Automating routine maintenance tasks"
+      "Balancing limited hardware resources across multiple VMs",
+      "Designing virtual networks without performance loss",
+      "Maintaining system stability under load",
+      "Planning future scalability"
     ],
     solutions: [
-      "Optimized resource allocation with containers where possible",
-      "Configured managed switches with proper VLAN tagging",
-      "Implemented clustering and failover for essential VMs",
-      "Developed Bash scripts for automated backups and updates"
+      "Used Proxmox VE as a bare-metal hypervisor for better performance",
+      "Optimized VM resource allocation based on workload type",
+      "Leveraged Linux bridges for flexible virtual networking",
+      "Adopted snapshot-based workflows for safe experimentation"
     ],
     features: [
-      "Multi-VM Proxmox cluster",
-      "Active Directory domain",
-      "VLAN network segmentation",
-      "Automated backup system",
-      "Docker container hosting",
-      "Monitoring with Grafana/Prometheus"
+      "Centralized virtualization platform using Proxmox VE",
+      "Support for multiple Linux and Windows virtual machines",
+      "Efficient CPU and RAM allocation per VM",
+      "Virtual network bridges for traffic separation",
+      "Snapshot and VM lifecycle management",
+      "Scalable foundation for future infrastructure projects"
     ]
   },
   {
@@ -208,8 +219,8 @@ The collection features several modern kitchen interior renders, fully modeled w
 On the product design side, the portfolio includes a studio-lit render of a 'Marouan' perfume bottle, showcasing the ability to handle complex reflective materials and fluid forms. Additionally, a high-quality watch render with a leather strap demonstrates precision hard-surface modeling and the use of depth of field to create a cinematic look.
 
 All projects utilize a clean modeling workflow with rig-friendly topology, ensuring they are ready for animation. The final images are the result of careful composition and post-processing to achieve a professional, polished aesthetic.`,
-    image: buildingRender,
-    images: [buildingRender, kozina5, kozina7, kozina8, parfum, watch],
+    image: blenderLogoNew,
+    images: [blenderLogoNew, kozina5, kozina7, kozina8, parfum, watch],
     technologies: ["Blender", "Cycles Rendering", "PBR Texturing", "Interior Lighting", "Studio Lighting", "High-poly Modeling"],
     github: "https://github.com/marouan-taleb",
     featured: true,
@@ -235,6 +246,44 @@ All projects utilize a clean modeling workflow with rig-friendly topology, ensur
       "Clean modeling workflow"
     ]
   },
+  {
+    id: "opnsense-firewall",
+    title: "OPNsense Firewall & Network Security",
+    description: "Enterprise-style firewall and network security project built with OPNsense. Implements secure routing, LAN/WAN separation, and controlled internal communication within a virtualized environment.",
+    fullDescription: `This project focuses on designing and configuring a secure network architecture using OPNsense as a dedicated firewall and router. The goal was to replicate real-world enterprise security practices by enforcing clear boundaries between external and internal networks.
+
+OPNsense was deployed as a central security component, controlling traffic flow between WAN and LAN, managing IP addressing, and ensuring that internal systems communicate securely. The project emphasizes defensive network design rather than exposing services unnecessarily.
+
+This firewall architecture is built on top of a Proxmox virtualization platform and serves as the security layer for all internal servers and future services.
+
+This OPNsense firewall project represents the security layer of my virtual data center, enforcing network isolation and protecting internal systems following enterprise best practices.`,
+    image: opnsenseLogoSquare,
+    images: [opnsenseLogoSquare, opnsenseDiagram, opnsenseLogin, opnsenseWizard, opnsenseBoot, opnsenseConsole],
+    technologies: ["OPNsense", "Firewall & Routing", "Network Security", "LAN / WAN Segmentation", "DHCP", "NAT", "Virtual Networking"],
+    github: "https://github.com/marouan-taleb",
+    featured: true,
+    category: "Infrastructure & Security",
+    challenges: [
+      "Designing a secure network without unnecessary exposure",
+      "Ensuring internal connectivity while maintaining isolation",
+      "Understanding firewall rule logic and routing behavior",
+      "Debugging traffic flow across multiple interfaces"
+    ],
+    solutions: [
+      "Used OPNsense as a dedicated firewall instead of host-based security",
+      "Implemented strict LAN/WAN separation by design",
+      "Followed default-deny security principles",
+      "Kept internal services isolated from external networks"
+    ],
+    features: [
+      "Dedicated firewall deployed with OPNsense",
+      "Clear separation between WAN and LAN networks",
+      "Secure routing and traffic inspection",
+      "Internal DHCP and network management",
+      "Enterprise-style firewall architecture",
+      "Designed for scalability and future services"
+    ]
+  },
 ];
 
 export const projectsFr: Project[] = [
@@ -253,8 +302,8 @@ Fonctionnalités Clés :
 
 Pourquoi c'est précieux :
 Ce projet démontre l'intersection du développement full-stack, de l'intégration de l'IA et de la technologie de la santé. Il met en évidence la capacité à créer des applications sécurisées et axées sur les données.`,
-    image: medimarDashboard,
-    images: [medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
+    image: medimarMobile,
+    images: [medimarMobile, medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
     technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP 7.4+", "Oracle XE", "Docker", "OpenRouter AI"],
     github: "https://github.com/Marouan-TALEB/Medimar_health_project",
     featured: true,
@@ -363,37 +412,38 @@ Le portfolio présente diverses applications, notamment :
     id: "proxmox-virtualization-lab",
     title: "Laboratoire de Virtualisation Proxmox",
     description:
-      "Infrastructure complète de laboratoire à domicile sur Proxmox VE avec plusieurs VM et conteneurs. Comprend Active Directory, des sauvegardes Linux automatisées, des environnements Docker et une segmentation réseau avec VLAN.",
-    fullDescription: `Ce laboratoire de virtualisation Proxmox représente une infrastructure complète de laboratoire à domicile qui reflète les environnements de niveau entreprise. Construit sur Proxmox VE, le laboratoire héberge plusieurs machines virtuelles et conteneurs LXC, offrant une plateforme pour l'apprentissage, les tests et le développement.
+      "Plateforme de virtualisation de classe entreprise construite avec Proxmox VE, hébergeant plusieurs machines virtuelles avec une gestion optimisée des ressources. Conçue comme base pour les réseaux avancés, la sécurité et les charges de travail IA.",
+    fullDescription: `Ce projet se concentre sur la construction et la gestion d'un environnement de virtualisation robuste utilisant Proxmox VE. L'objectif était de créer une plateforme stable et évolutive capable d'héberger plusieurs machines virtuelles tout en maintenant une allocation efficace des ressources et la fiabilité du système.
 
-L'infrastructure comprend un serveur Windows entièrement fonctionnel avec Active Directory pour la gestion des identités, plusieurs serveurs Linux exécutant divers services et des environnements Docker pour les applications conteneurisées. La segmentation du réseau à l'aide de VLAN assure une isolation appropriée entre les différents niveaux de service.
+La plateforme sert de colonne vertébrale pour les futurs projets en réseau, sécurité, DevOps et intelligence artificielle. L'accent a été mis sur la compréhension des opérations au niveau de l'hyperviseur, la gestion du cycle de vie des VM et l'infrastructure.
 
-Des solutions de sauvegarde automatisées protègent toutes les données critiques, avec des instantanés programmés et une réplication hors site. Le laboratoire sert de terrain d'essai pour les concepts de réseau, les configurations de sécurité et les meilleures pratiques d'administration système.`,
-    image: projectChatbot,
-    technologies: ["Proxmox", "Linux", "Docker", "Active Directory", "Networking", "VLAN", "Bash"],
+Cette plateforme de virtualisation Proxmox agit comme la couche d'infrastructure centrale pour tous les projets ultérieurs axés sur le réseautage, la sécurité et l'IA dans mon portfolio.`,
+    image: proxmoxLogo,
+    images: [proxmoxLogo, proxmox1, proxmox2],
+    technologies: ["Proxmox VE", "Virtualisation (KVM)", "Linux", "Réseautage Virtuel (Linux Bridge)", "Gestion des Ressources (CPU / RAM / Stockage)", "SSH"],
     github: "https://github.com/Marouan-TALEB/Home-Lab-Proxmox.git",
     demo: "#",
     featured: true,
     category: "Infrastructure",
     challenges: [
-      "Ressources matérielles limitées pour plusieurs VM",
-      "Topologie réseau complexe avec VLAN",
-      "Assurer une haute disponibilité pour les services critiques",
-      "Automatiser les tâches de maintenance de routine"
+      "Équilibrer les ressources matérielles limitées entre plusieurs VM",
+      "Concevoir des réseaux virtuels sans perte de performance",
+      "Maintenir la stabilité du système sous charge",
+      "Planifier l'évolutivité future"
     ],
     solutions: [
-      "Allocation optimisée des ressources avec des conteneurs lorsque cela est possible",
-      "Configuration de commutateurs gérés avec un balisage VLAN approprié",
-      "Mise en œuvre du clustering et du basculement pour les VM essentielles",
-      "Développement de scripts Bash pour les sauvegardes et mises à jour automatisées"
+      "Utilisation de Proxmox VE comme hyperviseur bare-metal pour de meilleures performances",
+      "Optimisation de l'allocation des ressources VM en fonction du type de charge de travail",
+      "Utilisation des ponts Linux pour un réseautage virtuel flexible",
+      "Adoption de flux de travail basés sur des instantanés pour une expérimentation sûre"
     ],
     features: [
-      "Cluster Proxmox multi-VM",
-      "Domaine Active Directory",
-      "Segmentation réseau VLAN",
-      "Système de sauvegarde automatisé",
-      "Hébergement de conteneurs Docker",
-      "Surveillance avec Grafana/Prometheus"
+      "Plateforme de virtualisation centralisée utilisant Proxmox VE",
+      "Prise en charge de plusieurs machines virtuelles Linux et Windows",
+      "Allocation efficace du CPU et de la RAM par VM",
+      "Ponts réseau virtuels pour la séparation du trafic",
+      "Gestion des instantanés et du cycle de vie des VM",
+      "Base évolutive pour les futurs projets d'infrastructure"
     ]
   },
   {
@@ -406,8 +456,8 @@ Des solutions de sauvegarde automatisées protègent toutes les données critiqu
 La collection comprend plusieurs rendus d'intérieur de cuisine moderne, entièrement modélisés avec un accent sur l'éclairage réaliste et les matériaux PBR. Le thème blanc et bois est complété par des appareils détaillés et une configuration de table de bar, créant une atmosphère propre et invitante.
 
 Côté design produit, le portfolio comprend un rendu éclairé en studio d'un flacon de parfum 'Marouan', montrant la capacité à gérer des matériaux réfléchissants complexes et des formes fluides. De plus, un rendu de montre de haute qualité avec un bracelet en cuir démontre une modélisation de surface dure de précision.`,
-    image: buildingRender,
-    images: [buildingRender, kozina5, kozina7, kozina8, parfum, watch],
+    image: blenderLogoNew,
+    images: [blenderLogoNew, kozina5, kozina7, kozina8, parfum, watch],
     technologies: ["Blender", "Cycles Rendering", "PBR Texturing", "Interior Lighting", "Studio Lighting", "High-poly Modeling"],
     github: "https://github.com/marouan-taleb",
     featured: true,
@@ -433,6 +483,44 @@ Côté design produit, le portfolio comprend un rendu éclairé en studio d'un f
       "Flux de travail de modélisation propre"
     ]
   },
+  {
+    id: "opnsense-firewall",
+    title: "Pare-feu OPNsense et Sécurité Réseau",
+    description: "Projet de pare-feu et de sécurité réseau de style entreprise construit avec OPNsense. Implémente un routage sécurisé, une séparation LAN/WAN et une communication interne contrôlée dans un environnement virtualisé.",
+    fullDescription: `Ce projet se concentre sur la conception et la configuration d'une architecture réseau sécurisée utilisant OPNsense comme pare-feu et routeur dédié. L'objectif était de reproduire les pratiques de sécurité d'entreprise réelles en imposant des limites claires entre les réseaux externes et internes.
+
+OPNsense a été déployé en tant que composant de sécurité central, contrôlant le flux de trafic entre le WAN et le LAN, gérant l'adressage IP et garantissant que les systèmes internes communiquent de manière sécurisée. Le projet met l'accent sur la conception de réseau défensif plutôt que sur l'exposition inutile de services.
+
+Cette architecture de pare-feu est construite sur une plateforme de virtualisation Proxmox et sert de couche de sécurité pour tous les serveurs internes et les futurs services.
+
+Ce projet de pare-feu OPNsense représente la couche de sécurité de mon centre de données virtuel, imposant l'isolation du réseau et protégeant les systèmes internes suivant les meilleures pratiques de l'entreprise.`,
+    image: opnsenseLogoSquare,
+    images: [opnsenseLogoSquare, opnsenseDiagram, opnsenseLogin, opnsenseWizard, opnsenseBoot, opnsenseConsole],
+    technologies: ["OPNsense", "Pare-feu et Routage", "Sécurité Réseau", "Segmentation LAN / WAN", "DHCP", "NAT", "Réseautage Virtuel"],
+    github: "https://github.com/marouan-taleb",
+    featured: true,
+    category: "Infrastructure et Sécurité",
+    challenges: [
+      "Concevoir un réseau sécurisé sans exposition inutile",
+      "Assurer la connectivité interne tout en maintenant l'isolation",
+      "Comprendre la logique des règles de pare-feu et le comportement de routage",
+      "Déboguer le flux de trafic sur plusieurs interfaces"
+    ],
+    solutions: [
+      "Utilisation d'OPNsense comme pare-feu dédié au lieu d'une sécurité basée sur l'hôte",
+      "Mise en œuvre d'une séparation LAN/WAN stricte par conception",
+      "Suivi des principes de sécurité par défaut",
+      "Maintien des services internes isolés des réseaux externes"
+    ],
+    features: [
+      "Pare-feu dédié déployé avec OPNsense",
+      "Séparation claire entre les réseaux WAN et LAN",
+      "Routage sécurisé et inspection du trafic",
+      "Gestion DHCP et réseau interne",
+      "Architecture de pare-feu de style entreprise",
+      "Conçu pour l'évolutivité et les futurs services"
+    ]
+  },
 ];
 
 export const projectsAr: Project[] = [
@@ -451,8 +539,8 @@ export const projectsAr: Project[] = [
 
 لماذا هو قيم:
 يوضح هذا المشروع تقاطع التطوير المتكامل، وتكامل الذكاء الاصطناعي، وتكنولوجيا الرعاية الصحية.`,
-    image: medimarDashboard,
-    images: [medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
+    image: medimarMobile,
+    images: [medimarMobile, medimarDashboard, medimarSummary, medimarAppointments, medimarLabResults, medimarChat],
     technologies: ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP 7.4+", "Oracle XE", "Docker", "OpenRouter AI"],
     github: "https://github.com/Marouan-TALEB/Medimar_health_project",
     featured: true,
@@ -559,37 +647,38 @@ export const projectsAr: Project[] = [
     id: "proxmox-virtualization-lab",
     title: "مختبر المحاكاة الافتراضية Proxmox",
     description:
-      "بنية تحتية كاملة للمختبر المنزلي على Proxmox VE مع العديد من الأجهزة الافتراضية والحاويات. يتضمن Active Directory، ونسخ احتياطية آلية لنظام Linux، وبيئات Docker، وتقسيم الشبكة باستخدام شبكات VLAN.",
-    fullDescription: `يمثل مختبر المحاكاة الافتراضية Proxmox هذا بنية تحتية شاملة للمختبر المنزلي تعكس البيئات على مستوى المؤسسة. تم بناء المختبر على Proxmox VE، ويستضيف العديد من الأجهزة الافتراضية وحاويات LXC، مما يوفر منصة للتعلم والاختبار والتطوير.
+      "منصة محاكاة افتراضية من فئة المؤسسات مبنية باستخدام Proxmox VE، تستضيف العديد من الأجهزة الافتراضية مع إدارة محسنة للموارد. صُممت لتكون أساساً للشبكات المتقدمة والأمن وأحمال عمل الذكاء الاصطناعي.",
+    fullDescription: `يركز هذا المشروع على بناء وإدارة بيئة محاكاة افتراضية قوية باستخدام Proxmox VE. كان الهدف هو إنشاء منصة مستقرة وقابلة للتطوير قادرة على استضافة العديد من الأجهزة الافتراضية مع الحفاظ على التخصيص الفعال للموارد وموثوقية النظام.
 
-تتضمن البنية التحتية خادم Windows يعمل بكامل طاقته مع Active Directory لإدارة الهوية، والعديد من خوادم Linux التي تشغل خدمات مختلفة، وبيئات Docker للتطبيقات المعبأة في حاويات. يضمن تقسيم الشبكة باستخدام شبكات VLAN العزل المناسب بين مستويات الخدمة المختلفة.
+تعمل المنصة كعمود فقري للمشاريع المستقبلية في الشبكات والأمن و DevOps والذكاء الاصطناعي. تم التركيز على فهم العمليات على مستوى برنامج مراقبة الأجهزة الافتراضية (hypervisor)، وإدارة دورة حياة الأجهزة الافتراضية، والبنية التحتية.
 
-تحمي حلول النسخ الاحتياطي الآلي جميع البيانات الهامة، مع لقطات مجدولة ونسخ متماثل خارج الموقع. يعمل المختبر كأرضية اختبار لمفاهيم الشبكات، وتكوينات الأمان، وأفضل ممارسات إدارة النظام.`,
-    image: projectChatbot,
-    technologies: ["Proxmox", "Linux", "Docker", "Active Directory", "Networking", "VLAN", "Bash"],
+تعمل منصة المحاكاة الافتراضية Proxmox هذه كطبقة بنية تحتية أساسية لجميع المشاريع اللاحقة التي تركز على الشبكات والأمن والذكاء الاصطناعي في محفظتي.`,
+    image: proxmoxLogo,
+    images: [proxmoxLogo, proxmox1, proxmox2],
+    technologies: ["Proxmox VE", "Virtualization (KVM)", "Linux", "Virtual Networking (Linux Bridge)", "Resource Management (CPU / RAM / Storage)", "SSH"],
     github: "https://github.com/Marouan-TALEB/Home-Lab-Proxmox.git",
     demo: "#",
     featured: true,
     category: "البنية التحتية",
     challenges: [
-      "موارد الأجهزة المحدودة للعديد من الأجهزة الافتراضية",
-      "طوبولوجيا الشبكة المعقدة مع شبكات VLAN",
-      "ضمان التوافر العالي للخدمات الأساسية",
-      "أتمتة مهام الصيانة الروتينية"
+      "موازنة موارد الأجهزة المحدودة عبر العديد من الأجهزة الافتراضية",
+      "تصميم شبكات افتراضية دون فقدان الأداء",
+      "الحفاظ على استقرار النظام تحت الحمل",
+      "التخطيط للتوسع المستقبلي"
     ],
     solutions: [
-      "تخصيص الموارد الأمثل مع الحاويات حيثما أمكن ذلك",
-      "تكوين المحولات المدارة مع وضع علامات VLAN المناسبة",
-      "تطبيق التجميع وتجاوز الفشل للأجهزة الافتراضية الأساسية",
-      "تطوير نصوص Bash للنسخ الاحتياطي والتحديثات الآلية"
+      "استخدام Proxmox VE كبرنامج مراقبة للأجهزة الافتراضية (bare-metal hypervisor) لأداء أفضل",
+      "تحسين تخصيص موارد الأجهزة الافتراضية بناءً على نوع حمل العمل",
+      "الاستفادة من جسور Linux لشبكات افتراضية مرنة",
+      "اعتماد سير عمل يعتمد على اللقطات للتجريب الآمن"
     ],
     features: [
-      "مجموعة Proxmox متعددة الأجهزة الافتراضية",
-      "مجال Active Directory",
-      "تجزئة شبكة VLAN",
-      "نظام نسخ احتياطي آلي",
-      "استضافة حاويات Docker",
-      "المراقبة باستخدام Grafana/Prometheus"
+      "منصة محاكاة افتراضية مركزية باستخدام Proxmox VE",
+      "دعم العديد من الأجهزة الافتراضية لنظامي Linux و Windows",
+      "تخصيص فعال للمعالج والذاكرة العشوائية لكل جهاز افتراضي",
+      "جسور شبكة افتراضية لفصل حركة المرور",
+      "إدارة اللقطات (Snapshots) ودورة حياة الأجهزة الافتراضية",
+      "أساس قابل للتطوير لمشاريع البنية التحتية المستقبلية"
     ]
   },
   {
@@ -602,8 +691,8 @@ export const projectsAr: Project[] = [
 تتميز المجموعة بالعديد من عروض المطبخ الحديثة، المصممة بالكامل مع التركيز على الإضاءة الواقعية ومواد PBR. يكتمل المظهر الأبيض والخشبي بأجهزة مفصلة وإعداد طاولة بار، مما يخلق جوًا نظيفًا وجذابًا.
 
 على جانب تصميم المنتج، تتضمن المحفظة عرضًا مضاءً في الاستوديو لزجاجة عطر 'Marouan'، مما يوضح القدرة على التعامل مع المواد العاكسة المعقدة والأشكال السائلة. بالإضافة إلى ذلك، يوضح عرض ساعة عالي الجودة بحزام جلدي نمذجة دقيقة للأسطح الصلبة واستخدام عمق المجال لإنشاء مظهر سينمائي.`,
-    image: buildingRender,
-    images: [buildingRender, kozina5, kozina7, kozina8, parfum, watch],
+    image: blenderLogoNew,
+    images: [blenderLogoNew, kozina5, kozina7, kozina8, parfum, watch],
     technologies: ["Blender", "Cycles Rendering", "PBR Texturing", "Interior Lighting", "Studio Lighting", "High-poly Modeling"],
     github: "https://github.com/marouan-taleb",
     featured: true,
@@ -627,6 +716,44 @@ export const projectsAr: Project[] = [
       "إنشاء المواد",
       "الاستعداد للرسوم المتحركة",
       "سير عمل نمذجة نظيف"
+    ]
+  },
+  {
+    id: "opnsense-firewall",
+    title: "جدار حماية OPNsense وأمن الشبكات",
+    description: "مشروع جدار حماية وأمن شبكات على طراز المؤسسات مبني باستخدام OPNsense. ينفذ التوجيه الآمن، وفصل LAN/WAN، والاتصال الداخلي الخاضع للرقابة داخل بيئة محاكاة افتراضية.",
+    fullDescription: `يركز هذا المشروع على تصميم وتكوين بنية شبكة آمنة باستخدام OPNsense كجدار حماية وموجه مخصص. كان الهدف هو محاكاة ممارسات أمن المؤسسات في العالم الحقيقي من خلال فرض حدود واضحة بين الشبكات الخارجية والداخلية.
+
+تم نشر OPNsense كمكون أمني مركزي، يتحكم في تدفق حركة المرور بين WAN و LAN، ويدير عنونة IP، ويضمن تواصل الأنظمة الداخلية بشكل آمن. يؤكد المشروع على تصميم الشبكة الدفاعي بدلاً من تعريض الخدمات للخطر دون داعٍ.
+
+تم بناء بنية جدار الحماية هذه فوق منصة المحاكاة الافتراضية Proxmox وتعمل كطبقة أمان لجميع الخوادم الداخلية والخدمات المستقبلية.
+
+يمثل مشروع جدار حماية OPNsense هذا طبقة الأمان لمركز البيانات الافتراضي الخاص بي، حيث يفرض عزل الشبكة ويحمي الأنظمة الداخلية باتباع أفضل ممارسات المؤسسات.`,
+    image: opnsenseLogoSquare,
+    images: [opnsenseLogoSquare, opnsenseDiagram, opnsenseLogin, opnsenseWizard, opnsenseBoot, opnsenseConsole],
+    technologies: ["OPNsense", "جدار الحماية والتوجيه", "أمن الشبكات", "تجزئة LAN / WAN", "DHCP", "NAT", "الشبكات الافتراضية"],
+    github: "https://github.com/marouan-taleb",
+    featured: true,
+    category: "البنية التحتية والأمن",
+    challenges: [
+      "تصميم شبكة آمنة دون تعريض غير ضروري",
+      "ضمان الاتصال الداخلي مع الحفاظ على العزل",
+      "فهم منطق قواعد جدار الحماية وسلوك التوجيه",
+      "تصحيح تدفق حركة المرور عبر واجهات متعددة"
+    ],
+    solutions: [
+      "استخدام OPNsense كجدار حماية مخصص بدلاً من الأمان المستند إلى المضيف",
+      "تنفيذ فصل صارم بين LAN/WAN حسب التصميم",
+      "اتباع مبادئ الأمان الافتراضية للرفض",
+      "الحفاظ على الخدمات الداخلية معزولة عن الشبكات الخارجية"
+    ],
+    features: [
+      "جدار حماية مخصص تم نشره باستخدام OPNsense",
+      "فصل واضح بين شبكات WAN و LAN",
+      "التوجيه الآمن وفحص حركة المرور",
+      "إدارة DHCP والشبكة الداخلية",
+      "بنية جدار حماية على طراز المؤسسات",
+      "مصمم للتوسع والخدمات المستقبلية"
     ]
   },
 ];
