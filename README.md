@@ -1,43 +1,26 @@
-# Marouan
-A personal portfolio and AI project showcase built with React, TypeScript, and Vite.
+# Personal Portfolio
 
-## Project Info
+A personal portfolio website showcasing my projects in AI, web development, and 3D modeling. Built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, and Framer Motion.
 
-This project serves as a central hub for demonstrating AI engineering skills, 3D modeling work, and full-stack development capabilities.
+## Local Development
 
-## Getting Started
+Requires Node.js and npm.
 
-### Prerequisites
+```bash
+git clone https://github.com/Marouan-TALEB/My-Web-Site.git
+cd My-Web-Site
+npm install
+npm run dev
+```
 
-- Node.js & npm installed
+## Build
+```bash
+npm run build
+```
 
-### Installation
-
-1. Clone the repository:
-   ```sh
-   git clone <YOUR_GIT_URL>
-   ```
-
-2. Navigate to the project directory:
-   ```sh
-   cd marouan-s-ai-hub-main
-   ```
-
-3. Install dependencies:
-   ```sh
-   npm install
-   ```
-
-4. Start the development server:
-   ```sh
-   npm run dev
-   ```
-
-## Technologies Used
-
+## Stack
+- React + TypeScript
 - Vite
-- TypeScript
-- React
-- shadcn-ui
 - Tailwind CSS
+- shadcn/ui
 - Framer Motion
